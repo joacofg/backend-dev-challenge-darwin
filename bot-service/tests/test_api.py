@@ -3,6 +3,13 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 
+async def test_healthcheck_returns_ok(client: AsyncClient) -> None:
+    response = await client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 async def test_process_message_persists_expense(
     client: AsyncClient, db_session: AsyncSession, auth_headers: dict[str, str]
 ) -> None:

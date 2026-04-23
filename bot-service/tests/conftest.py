@@ -5,7 +5,7 @@ from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.pool import StaticPool
 
-from app.api.dependencies import get_expense_processor
+from app.api.dependencies import get_db_session, get_expense_processor
 from app.db.base import Base
 from app.main import app
 from app.models.user import User
@@ -53,7 +53,11 @@ async def client(db_session: AsyncSession) -> AsyncIterator[AsyncClient]:
     def _get_processor() -> ExpenseProcessor:
         return ExpenseProcessor(db_session, stub)
 
+    async def _get_db_session() -> AsyncIterator[AsyncSession]:
+        yield db_session
+
     app.dependency_overrides[get_expense_processor] = _get_processor
+    app.dependency_overrides[get_db_session] = _get_db_session
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://testserver") as async_client:
         yield async_client

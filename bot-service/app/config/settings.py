@@ -2,6 +2,18 @@ from functools import lru_cache
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
+
+
+def normalize_database_url(database_url: str) -> str:
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace("postgres://", "postgresql://", 1)
+
+    parsed = make_url(database_url)
+    if parsed.drivername in {"postgresql", "postgresql+psycopg2"}:
+        return parsed.set(drivername="postgresql+asyncpg").render_as_string(hide_password=False)
+
+    return database_url
 
 
 class Settings(BaseSettings):
@@ -19,6 +31,10 @@ class Settings(BaseSettings):
     log_level: str = Field(default="info", alias="LOG_LEVEL")
 
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=False, extra="ignore")
+
+    @property
+    def normalized_database_url(self) -> str:
+        return normalize_database_url(self.database_url)
 
 
 @lru_cache

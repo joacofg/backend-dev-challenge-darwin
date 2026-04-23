@@ -46,6 +46,11 @@ https://<public-url>/webhook/telegram
 
 Telegram must send the header secret configured in `TELEGRAM_WEBHOOK_SECRET`.
 
+The PostgreSQL schema lives in `bot-service/db/init/001_schema.sql`. The same versioned SQL file is used for:
+
+- local Docker Compose initialization
+- Railway bot-service bootstrap at container start
+
 ## Required Environment Variables
 At minimum, local end-to-end testing needs:
 
@@ -81,5 +86,18 @@ npm test
 - The heuristic extractor remains in the codebase for local development and test support when no LLM is configured.
 - Once OpenAI is configured, the service no longer falls back silently to heuristics.
 
-## Deployment Note
-The original challenge encourages deployment, but does not make it mandatory. The exact wording is that deployment to Vercel, Railway, or a similar PaaS is encouraged for easier testing, while not mandatory.
+## Railway Deployment
+The recommended deployment target for this repository is Railway:
+
+- `connector-service` as the only public service
+- `bot-service` on Railway private networking
+- Railway-managed PostgreSQL
+
+The detailed step-by-step is documented in [docs/deploy-railway.md](/Users/joaquinfernandezdegamboa/Proj/backend-dev-challenge-darwin/docs/deploy-railway.md).
+
+Important Railway-specific behavior:
+
+- `bot-service` uses the Railway-provided `PORT`
+- `connector-service` should call `http://bot-service.railway.internal:8000`
+- `bot-service` initializes the exact challenge schema from `bot-service/db/init/001_schema.sql` before starting
+- Telegram webhook registration can be performed with `connector-service`'s `npm run telegram:set-webhook`

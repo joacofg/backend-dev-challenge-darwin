@@ -29,6 +29,18 @@ npm start
 ## Docker
 This service is usually run through the root `docker compose up --build` flow.
 
+## Railway Notes
+- This service is the only public service in the recommended Railway setup.
+- `BOT_SERVICE_BASE_URL` should point to the private bot service, e.g. `http://bot-service.railway.internal:8000`.
+- Once the public domain exists, you can register the Telegram webhook with:
+
+```bash
+TELEGRAM_BOT_TOKEN=... \
+TELEGRAM_WEBHOOK_SECRET=... \
+TELEGRAM_WEBHOOK_URL=https://<connector-public-domain>/webhook/telegram \
+npm run telegram:set-webhook
+```
+
 ## Telegram Webhook
 Telegram should POST to:
 
@@ -53,3 +65,4 @@ npm test
 - The connector stays intentionally thin and stateless.
 - Telegram-specific details are contained here and not leaked into the Python service.
 - Domain decisions stay in `bot-service`; this service only routes and translates.
+- `TELEGRAM_WEBHOOK_URL` is used by the webhook registration script so a new bot can be pointed at a new deployment without code changes.
