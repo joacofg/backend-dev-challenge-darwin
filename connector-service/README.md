@@ -31,7 +31,7 @@ This service is usually run through the root `docker compose up --build` flow.
 
 ## Railway Notes
 - This service is the only public service in the recommended Railway setup.
-- `BOT_SERVICE_BASE_URL` should point to the private bot service, e.g. `http://bot-service.railway.internal:8000`.
+- `BOT_SERVICE_BASE_URL` should point to the private bot service using Railway reference variables, e.g. `http://${{bot-service.RAILWAY_PRIVATE_DOMAIN}}:${{bot-service.PORT}}`.
 - Once the public domain exists, you can register the Telegram webhook with:
 
 ```bash

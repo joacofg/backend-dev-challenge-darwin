@@ -98,6 +98,6 @@ The detailed step-by-step is documented in [docs/deploy-railway.md](/Users/joaqu
 Important Railway-specific behavior:
 
 - `bot-service` uses the Railway-provided `PORT`
-- `connector-service` should call `http://bot-service.railway.internal:8000`
+- `connector-service` should reference `bot-service` using Railway reference variables for the private domain and injected port
 - `bot-service` initializes the exact challenge schema from `bot-service/db/init/001_schema.sql` before starting
 - Telegram webhook registration can be performed with `connector-service`'s `npm run telegram:set-webhook`

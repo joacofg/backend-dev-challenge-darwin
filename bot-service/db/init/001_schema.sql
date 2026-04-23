@@ -1,9 +1,9 @@
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
   "id" SERIAL PRIMARY KEY,
   "telegram_id" text UNIQUE NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS expenses (
+CREATE TABLE expenses (
   "id" SERIAL PRIMARY KEY,
   "user_id" integer NOT NULL REFERENCES users("id"),
   "description" text NOT NULL,

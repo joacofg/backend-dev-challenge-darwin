@@ -65,7 +65,7 @@ NODE_ENV=production
 TELEGRAM_BOT_TOKEN=<your-telegram-bot-token>
 TELEGRAM_WEBHOOK_SECRET=<strong-random-secret>
 TELEGRAM_WEBHOOK_URL=https://<connector-public-domain>/webhook/telegram
-BOT_SERVICE_BASE_URL=http://bot-service.railway.internal:8000
+BOT_SERVICE_BASE_URL=http://${{bot-service.RAILWAY_PRIVATE_DOMAIN}}:${{bot-service.PORT}}
 BOT_SERVICE_SHARED_SECRET=<same-shared-secret-as-bot-service>
 REQUEST_TIMEOUT_MS=5000
 LOG_LEVEL=info
@@ -73,7 +73,7 @@ LOG_LEVEL=info
 
 Notes:
 
-- `bot-service.railway.internal` must match the Railway service name.
+- `BOT_SERVICE_BASE_URL` should use Railway reference variables instead of a hardcoded port, because Railway injects the runtime port for each service.
 - Railway injects `PORT`, so you do not need to define it manually.
 - The bot container runs `python -m app.db.init_schema` before starting Uvicorn, so no separate migration step is required for this challenge.
 
