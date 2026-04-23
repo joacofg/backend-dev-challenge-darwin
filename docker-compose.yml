@@ -1,0 +1,58 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-darwin_expenses}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-darwin_expenses}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  bot-service:
+    build:
+      context: ./bot-service
+    environment:
+      PORT: ${BOT_PORT:-8000}
+      ENV: ${BOT_ENV:-development}
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://postgres:postgres@postgres:5432/darwin_expenses}
+      BOT_SERVICE_SHARED_SECRET: ${BOT_SERVICE_SHARED_SECRET:-replace-me}
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4.1-mini}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-replace-me}
+      LOG_LEVEL: ${BOT_LOG_LEVEL:-info}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${BOT_PORT:-8000}:8000"
+
+  connector-service:
+    build:
+      context: ./connector-service
+    environment:
+      PORT: ${CONNECTOR_PORT:-3000}
+      NODE_ENV: ${CONNECTOR_NODE_ENV:-development}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-replace-me}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-replace-me}
+      TELEGRAM_WEBHOOK_URL: ${TELEGRAM_WEBHOOK_URL:-https://example.com/webhook/telegram}
+      BOT_SERVICE_BASE_URL: ${BOT_SERVICE_BASE_URL:-http://bot-service:8000}
+      BOT_SERVICE_SHARED_SECRET: ${BOT_SERVICE_SHARED_SECRET:-replace-me}
+      REQUEST_TIMEOUT_MS: ${REQUEST_TIMEOUT_MS:-5000}
+      LOG_LEVEL: ${CONNECTOR_LOG_LEVEL:-info}
+    depends_on:
+      bot-service:
+        condition: service_started
+    ports:
+      - "${CONNECTOR_PORT:-3000}:3000"
+
+volumes:
+  postgres-data:
