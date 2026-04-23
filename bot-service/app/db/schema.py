@@ -12,7 +12,7 @@ def _read_statements() -> list[str]:
 
 
 def should_bootstrap_schema(database_url: str) -> bool:
-    return database_url.startswith("postgresql")
+    return database_url.startswith(("postgresql", "postgres://"))
 
 
 async def _table_exists(connection, table_name: str) -> bool:

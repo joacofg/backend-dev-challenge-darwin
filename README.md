@@ -15,7 +15,7 @@ This repository implements the Darwin AI backend take-home challenge as a small 
 - Replies to Telegram with `[Category] expense added ✅` on success
 - Ignores non-whitelisted users and non-expense messages
 
-Additional design details live in [docs/architecture.md](/Users/joaquinfernandezdegamboa/Proj/backend-dev-challenge-darwin/docs/architecture.md) and [docs/api-contract.md](/Users/joaquinfernandezdegamboa/Proj/backend-dev-challenge-darwin/docs/api-contract.md).
+Additional design details live in [docs/architecture.md](docs/architecture.md) and [docs/api-contract.md](docs/api-contract.md).
 
 ## Stack
 - `connector-service`: Node.js LTS, ESM, Fastify
@@ -62,16 +62,15 @@ At minimum, local end-to-end testing needs:
 The remaining variables already have sensible development defaults in `.env.example`.
 
 ## Services
-- [connector-service/README.md](/Users/joaquinfernandezdegamboa/Proj/backend-dev-challenge-darwin/connector-service/README.md)
-- [bot-service/README.md](/Users/joaquinfernandezdegamboa/Proj/backend-dev-challenge-darwin/bot-service/README.md)
+- [connector-service/README.md](connector-service/README.md)
+- [bot-service/README.md](bot-service/README.md)
 
 ## Testing
 - `bot-service`
 
 ```bash
-source .venv/bin/activate
 cd bot-service
-pytest
+.venv/bin/python -m pytest
 ```
 
 - `connector-service`
@@ -93,7 +92,7 @@ The recommended deployment target for this repository is Railway:
 - `bot-service` on Railway private networking
 - Railway-managed PostgreSQL
 
-The detailed step-by-step is documented in [docs/deploy-railway.md](/Users/joaquinfernandezdegamboa/Proj/backend-dev-challenge-darwin/docs/deploy-railway.md).
+The detailed step-by-step is documented in [docs/deploy-railway.md](docs/deploy-railway.md).
 
 Important Railway-specific behavior:
 

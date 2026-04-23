@@ -20,7 +20,7 @@ services:
     build:
       context: ./bot-service
     environment:
-      PORT: ${BOT_PORT:-8000}
+      PORT: 8000
       ENV: ${BOT_ENV:-development}
       DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://postgres:postgres@postgres:5432/darwin_expenses}
       BOT_SERVICE_SHARED_SECRET: ${BOT_SERVICE_SHARED_SECRET:-replace-me}
@@ -39,7 +39,7 @@ services:
     build:
       context: ./connector-service
     environment:
-      PORT: ${CONNECTOR_PORT:-3000}
+      PORT: 3000
       NODE_ENV: ${CONNECTOR_NODE_ENV:-development}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-replace-me}
       TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET:-replace-me}

@@ -53,7 +53,7 @@ GET /health
 
 ## Test
 ```bash
-pytest
+.venv/bin/python -m pytest
 ```
 
 ## Notes

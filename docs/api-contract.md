@@ -35,7 +35,7 @@ Reply outcome:
 ```
 
 ## Error Responses
-- `400`: malformed payload
+- `422`: malformed payload
 - `401`: missing or invalid shared secret
 - `500`: unexpected processing failure
 
