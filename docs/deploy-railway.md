@@ -6,8 +6,6 @@ This repository is ready to deploy to Railway as a small 3-service project:
 - `bot-service`: private Python/FastAPI service
 - `postgres`: Railway-managed PostgreSQL
 
-The recommended path is GitHub autodeploy. It is the easiest setup for an evaluator to reproduce from the repository.
-
 ## Why This Repo Is Railway-Ready
 - `connector-service` already listens on `PORT`
 - `bot-service` now listens on `PORT`
